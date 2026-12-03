@@ -1,0 +1,19 @@
+{
+  "name": "EstágioMatch",
+  "short_name": "EstágioMatch",
+  "description": "Plataforma acadêmica e profissional de estágios.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

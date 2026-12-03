@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0F172A"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Coordenador IES — EstágioMatch Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'navy-container': '#1E293B',
+        'on-navy-container': '#F8FAFC',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E40AF',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#047857',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar Compacta -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy px-lg py-md flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMTIzQjcwIi8+DQogIDxwYXRoIGQ9Ik03IDI0IDMyIDEybDI1IDEyLTI1IDEyTDcgMjRabTEwIDUuMnYxMS4yQzIyIDQ1IDQyIDQ1IDQ3IDQwLjRWMjkuMmwtMTUgNy4yLTE1LTcuMloiIGZpbGw9IiNmZmYiLz4NCiAgPHBhdGggZD0iTTU1IDI1djExIiBmaWxsPSJub25lIiBzdHJva2U9IiNFQTU4MEMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDxjaXJjbGUgY3g9IjU1IiBjeT0iMzkiIHI9IjMiIGZpbGw9IiNFQTU4MEMiLz4NCjwvc3ZnPg0K" alt="EstágioMatch" class="w-8 h-8 rounded shrink-0">
+        <span class="font-headline text-title-md text-on-navy truncate" data-design-text-token="title-md">Coordenador IES</span>
+      </div>
+      <div class="inline-flex items-center p-xs rounded-full bg-navy-container gap-xs shrink-0" role="group" aria-label="Trocar perfil">
+        <a href="minha-grade.html" class="px-sm py-xs rounded-full text-outline-variant hover:text-on-navy font-label text-label-sm">Estudante</a>
+        <a href="area-empresa.html" class="px-sm py-xs rounded-full text-outline-variant hover:text-on-navy font-label text-label-sm">Empresa</a>
+        <a href="area-coordenador-ies.html" aria-current="page" class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">IES</a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 px-lg pt-lg pb-36 flex flex-col gap-lg max-w-md w-full mx-auto">
+
+      <!-- Cards Horizontais Compactos no Topo -->
+      <section aria-label="Indicadores IES" class="grid grid-cols-3 gap-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pendentes</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">7</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ativos</span>
+          <span class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">142</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Alertas</span>
+          <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">2</span>
+        </div>
+      </section>
+
+      <!-- Cabeçalho do Processo em Auditoria -->
+      <section class="bg-navy text-on-navy rounded-lg p-lg flex flex-col gap-xs">
+        <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">PROCESSO TCE-2026-0418</span>
+        <h1 class="font-title text-title-md text-on-navy" data-design-text-token="title-md">Lucas Ferreira • TechNova</h1>
+        <p class="font-body text-body-md text-outline-variant" data-design-text-token="body-md">Sistemas para Internet (3º Sem) • 20h/sem</p>
+      </section>
+
+      <!-- Abas Mobile: Grade do Aluno vs Expediente da Vaga -->
+      <section aria-label="Comparação de horários" class="flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-md bg-surface-container-low border border-outline-variant" role="tablist">
+          <button type="button" role="tab" data-audit-tab="aluno" aria-selected="true" class="py-sm rounded bg-navy text-on-navy font-label text-label-md">Grade do Aluno</button>
+          <button type="button" role="tab" data-audit-tab="vaga" aria-selected="false" class="py-sm rounded text-on-surface-variant font-label text-label-md">Expediente da Vaga</button>
+        </div>
+
+        <!-- Painel Grade do Aluno -->
+        <div id="panel-aluno" class="flex flex-col gap-sm">
+          <div class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Engenharia de Software</span>
+            <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Qui 10h–12h</span>
+          </div>
+          <div class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Banco de Dados</span>
+            <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Seg 19h–22h</span>
+          </div>
+          <div class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Redes de Computadores</span>
+            <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Ter 19h–22h</span>
+          </div>
+          <div class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Desenvolvimento Web II</span>
+            <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Qua 19h–22h</span>
+          </div>
+        </div>
+
+        <!-- Painel Expediente da Vaga -->
+        <div id="panel-vaga" class="hidden flex-col gap-sm">
+          <div class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Seg, Ter, Qua e Sex</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">08h–12h • Livre</span>
+          </div>
+          <div class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Quinta-feira (Tarde)</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">13h–17h • Livre</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Checklist Automatizado -->
+      <section aria-label="Checklist de validação" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Checklist Automatizado</h2>
+        <ul class="flex flex-col gap-sm">
+          <li class="flex items-center gap-sm text-on-success-container">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Vínculo Acadêmico Ativo confirmado</span>
+          </li>
+          <li class="flex items-center gap-sm text-on-success-container">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Ausência de choque horário</span>
+          </li>
+          <li class="flex items-center gap-sm text-on-success-container">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Carga semanal dentro do teto (20h/sem)</span>
+          </li>
+        </ul>
+      </section>
+
+      <div id="ies-toast" class="hidden p-md rounded bg-success-container text-on-success-container border border-success font-label text-label-md"></div>
+
+    </main>
+
+    <!-- Barra Inferior Fixa com Ações (acima da Bottom Nav) -->
+    <div class="fixed bottom-16 left-0 right-0 z-20 px-lg py-sm bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-2 gap-sm">
+        <button id="m-return-btn" type="button" class="py-md rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg">
+          <span data-design-text-token="label-lg">Devolver</span>
+        </button>
+        <button id="m-approve-btn" type="button" class="py-md rounded-md bg-on-success-container text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Homologar TCE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Material Design 3) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-sm py-xs">
+      <div class="max-w-md mx-auto grid grid-cols-4 gap-xs">
+        <a href="index.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+        </a>
+        <a href="minha-grade.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Grade</span>
+        </a>
+        <a href="vagas.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work_outline</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vagas</span>
+        </a>
+        <a href="area-coordenador-ies.html" aria-current="page" class="flex flex-col items-center justify-center py-xs gap-xs text-primary">
+          <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">IES</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-audit-tab]');
+      const pAluno = document.getElementById('panel-aluno');
+      const pVaga = document.getElementById('panel-vaga');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-audit-tab');
+          tabs.forEach((t) => {
+            const active = t.getAttribute('data-audit-tab') === target;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'py-sm rounded bg-navy text-on-navy font-label text-label-md'
+              : 'py-sm rounded text-on-surface-variant font-label text-label-md';
+          });
+          if (pAluno && pVaga) {
+            pAluno.classList.toggle('hidden', target !== 'aluno');
+            pAluno.classList.toggle('flex', target === 'aluno');
+            pVaga.classList.toggle('hidden', target !== 'vaga');
+            pVaga.classList.toggle('flex', target === 'vaga');
+          }
+        });
+      });
+
+      const approve = document.getElementById('m-approve-btn');
+      const ret = document.getElementById('m-return-btn');
+      const toast = document.getElementById('ies-toast');
+
+      if (approve && ret && toast) {
+        approve.addEventListener('click', () => {
+          toast.className = 'p-md rounded bg-success-container text-on-success-container border border-success font-label text-label-md';
+          toast.textContent = 'TCE homologado pela IES com sucesso!';
+        });
+        ret.addEventListener('click', () => {
+          toast.className = 'p-md rounded bg-warning-container text-on-warning-container border border-warning font-label text-label-md';
+          toast.textContent = 'Processo devolvido para ajuste de horário.';
+        });
+      }
+    })();
+  </script>
+
+
+
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
+</body></html>

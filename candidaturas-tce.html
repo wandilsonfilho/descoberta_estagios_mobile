@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0F172A"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidaturas e TCE — EstágioMatch Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'navy-container': '#1E293B',
+        'on-navy-container': '#F8FAFC',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E40AF',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#047857',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar Compacta -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy px-lg py-md flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMTIzQjcwIi8+DQogIDxwYXRoIGQ9Ik03IDI0IDMyIDEybDI1IDEyLTI1IDEyTDcgMjRabTEwIDUuMnYxMS4yQzIyIDQ1IDQyIDQ1IDQ3IDQwLjRWMjkuMmwtMTUgNy4yLTE1LTcuMloiIGZpbGw9IiNmZmYiLz4NCiAgPHBhdGggZD0iTTU1IDI1djExIiBmaWxsPSJub25lIiBzdHJva2U9IiNFQTU4MEMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDxjaXJjbGUgY3g9IjU1IiBjeT0iMzkiIHI9IjMiIGZpbGw9IiNFQTU4MEMiLz4NCjwvc3ZnPg0K" alt="EstágioMatch" class="w-8 h-8 rounded shrink-0">
+        <span class="font-headline text-title-md text-on-navy truncate" data-design-text-token="title-md">Candidaturas e TCE</span>
+      </div>
+      <div class="inline-flex items-center p-xs rounded-full bg-navy-container gap-xs shrink-0" role="group" aria-label="Trocar perfil">
+        <a href="candidaturas-tce.html" aria-current="page" class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Estudante</a>
+        <a href="area-empresa.html" class="px-sm py-xs rounded-full text-outline-variant hover:text-on-navy font-label text-label-sm">Empresa</a>
+        <a href="area-coordenador-ies.html" class="px-sm py-xs rounded-full text-outline-variant hover:text-on-navy font-label text-label-sm">IES</a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 px-lg pt-lg pb-24 flex flex-col gap-lg max-w-md w-full mx-auto">
+
+      <!-- Card com Stepper Vertical -->
+      <section aria-label="Acompanhamento de candidatura" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+        <header class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Estágio em Dev Web Front-End</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nexus EduTech • Protocolo TCE-2026-0418</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Homologado</span>
+        </header>
+
+        <!-- Stepper Vertical -->
+        <ol class="flex flex-col gap-md pl-sm border-l-2 border-success ml-sm">
+          <li class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Candidatura Enviada</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Entrevista Concluída</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Validação IES</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">verified</span>
+            <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">TCE Homologado</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Card de Visualização Rápida do TCE -->
+      <section aria-labelledby="tce-mobile-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+        <div class="bg-navy text-on-navy p-lg flex items-center justify-between gap-sm">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">TCE-2026-0418</span>
+            <h2 id="tce-mobile-title" class="font-title text-title-md text-on-navy" data-design-text-token="title-md">Termo de Compromisso</h2>
+          </div>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Homologado pela IES</span>
+          </span>
+        </div>
+
+        <div class="p-lg flex flex-col gap-md">
+          <dl class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md py-xs border-b border-outline-variant">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Empresa</dt>
+              <dd class="font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">Nexus EduTech Ltda.</dd>
+            </div>
+            <div class="flex items-center justify-between gap-md py-xs border-b border-outline-variant">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vigência</dt>
+              <dd class="font-label text-label-md text-on-surface tabular-nums text-right" data-design-text-token="label-md">01/02/2027 – 31/01/2028</dd>
+            </div>
+            <div class="flex items-center justify-between gap-md py-xs">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jornada</dt>
+              <dd class="font-label text-label-md text-on-success-container tabular-nums text-right" data-design-text-token="label-md">20h/sem • Manhã (Híbrido)</dd>
+            </div>
+          </dl>
+
+          <button id="sign-tce-mobile-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">draw</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Assinar Digitalmente TCE</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Segunda Candidatura (Resumo) -->
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs min-w-0">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Engenharia de Dados Júnior</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">DataCampus • Etapa: Validação IES</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Em análise</span>
+      </article>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Material Design 3) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-sm py-xs">
+      <div class="max-w-md mx-auto grid grid-cols-4 gap-xs">
+        <a href="index.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+        </a>
+        <a href="minha-grade.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Grade</span>
+        </a>
+        <a href="vagas.html" class="flex flex-col items-center justify-center py-xs gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work_outline</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vagas</span>
+        </a>
+        <a href="candidaturas-tce.html" aria-current="page" class="flex flex-col items-center justify-center py-xs gap-xs text-primary">
+          <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">TCE</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('sign-tce-mobile-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          btn.disabled = true;
+          btn.className = 'w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-success-container text-on-success-container border border-success cursor-default';
+          btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span><span class="font-label text-label-lg">TCE Assinado Digitalmente</span>';
+        });
+      }
+    })();
+  </script>
+
+
+
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
+</body></html>
